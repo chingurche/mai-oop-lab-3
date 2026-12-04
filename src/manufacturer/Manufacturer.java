@@ -19,6 +19,8 @@ public class Manufacturer extends StockHolder {
             targetQuantity = stock.getQuantity();
         }
 
+        if (targetQuantity == 0) return 0;
+
         // атомарно бы
         otherWallet.transfer(wallet, targetQuantity * stock.getPricePerUnit());
         stock.decreaseQuantity(targetQuantity);

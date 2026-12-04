@@ -3,30 +3,20 @@ package order;
 import product.Product;
 
 public class OrderItem {
-    private Product product;
-    private int quantity = 0;
+    private final Product product;
+    private int quantity;
 
     public OrderItem(Product product) {
-        setProduct(product);
-    }
-
-    private void setProduct(Product product) {
+        if (product == null) throw new IllegalArgumentException("Товар не может быть null");
         this.product = product;
     }
-    public void addOne() {
-        this.quantity += 1;
-    }
-    public void removeOne() throws Exception {
-        this.quantity -= 1;
-        if (this.quantity <= 0) {
-            throw new Exception("remove OrderItem from OrderItemList");
-        }
+
+    public void addOne() { quantity++; }
+    public void removeOne() {
+        if (quantity <= 0) throw new IllegalStateException("Количество уже равно нулю");
+        quantity--;
     }
 
-    public Product getProduct() {
-        return product;
-    }
-    public int getQuantity() {
-        return quantity;
-    }
+    public Product getProduct() { return product; }
+    public int getQuantity() { return quantity; }
 }
