@@ -1,14 +1,17 @@
 package warehouse;
 
+import location.Location;
 import manufacturer.Manufacturer;
 import manufacturer.PurchaseRequest;
 import stock.StockHolder;
 import wallet.Wallet;
 
 public class Warehouse extends StockHolder {
+    private final Location location;
     private final Wallet wallet;
 
-    public Warehouse(Wallet wallet) {
+    public Warehouse(Location location, Wallet wallet) {
+        this.location = location;
         this.wallet = wallet;
     }
 
@@ -21,7 +24,7 @@ public class Warehouse extends StockHolder {
             return;
         }
         System.out.printf(
-                "Было успешно куплено %d товар: %s %s %s%n",
+                "Было успешно куплено %d шт. товара: %s %s %s%n",
                 bought,
                 offer.getProduct().getData().getName(),
                 offer.getProduct().getData().getAmount(),
